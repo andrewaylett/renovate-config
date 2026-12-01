@@ -4,6 +4,10 @@ jobs:
   build:
     name: pre-commit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - uses: andrewaylett/pre-commit-action@253c654034fbc92f530be52c96ae404a54338b14 # v4

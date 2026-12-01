@@ -10,7 +10,10 @@ jobs:
     permissions:
       contents: write
     steps:
+    # Credentials must persist: the "Create tag" step pushes with git.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: true
     - uses: andrewaylett/pre-commit-action@253c654034fbc92f530be52c96ae404a54338b14 # v4
 
     - name: Create tag
@@ -35,8 +38,8 @@ jobs:
         echo "new-tag=$NEW_TAG" >> "${GITHUB_OUTPUT}"
 
     - name: Release
-      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-      with:
-        tag_name: ${{ steps.tag.outputs.new-tag }}
-        generate_release_notes: true
-        make_latest: true
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NEW_TAG: ${{ steps.tag.outputs.new-tag }}
+      run: |
+        gh release create "${NEW_TAG}" --verify-tag --generate-notes --latest
