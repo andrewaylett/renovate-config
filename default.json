@@ -26,7 +26,6 @@
       ],
       "automerge": true,
       "automergeType": "pr",
-      "prCreation": "not-pending",
       "addLabels": [
         "major"
       ]
