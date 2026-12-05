@@ -26,7 +26,6 @@
       ],
       "automerge": true,
       "automergeType": "pr",
-      "prCreation": "not-pending",
       "addLabels": [
         "major"
       ]
@@ -50,6 +49,5 @@
   },
   "platformAutomerge": true,
   "platformCommit": "auto",
-  "branchConcurrentLimit": 4,
-  "prConcurrentLimit": 2
+  "branchConcurrentLimit": 5
 }
