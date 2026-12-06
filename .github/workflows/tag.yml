@@ -19,7 +19,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: true
-    - uses: andrewaylett/pre-commit-action@d5c5ea6a57a6efe729443971219e19a1e441f10b # v4
+    - uses: andrewaylett/pre-commit-action@1cddacb0aba1ab357021b8348e6e8bf58a9b96a9 # v4
 
     - name: Create tag
       id: tag
