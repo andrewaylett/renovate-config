@@ -1,2 +1,3 @@
 [tools]
-shellcheck = "0.12.0"
+shellcheck = { version = "0.12.0", lazy = true }
+jactionlint = { version = "2.7.1", lazy = true }
